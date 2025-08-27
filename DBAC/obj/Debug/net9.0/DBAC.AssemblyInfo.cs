@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DBAC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+000ba69d307e7513be24cd1ba9a43ba55b2d82f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("DBAC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DBAC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
