@@ -1,0 +1,12 @@
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\bin\Debug\net9.0\DBAC.deps.json
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\bin\Debug\net9.0\DBAC.dll
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\bin\Debug\net9.0\DBAC.pdb
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.csproj.AssemblyReference.cache
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.AssemblyInfoInputs.cache
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.AssemblyInfo.cs
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.csproj.CoreCompileInputs.cache
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.dll
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\refint\DBAC.dll
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.pdb
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\ref\DBAC.dll
