@@ -10,3 +10,4 @@ C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.dll
 C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\refint\DBAC.dll
 C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.pdb
 C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\ref\DBAC.dll
+C:\Users\supalak_y\Documents\Sangsukjai-Backend\DBAC\obj\Debug\net9.0\DBAC.sourcelink.json

@@ -1,0 +1,104 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D2DBC47D-63EB-43A9-90B3-3AE318D69498}|DBAC\\DBAC.csproj|c:\\users\\supalak_y\\documents\\sangsukjai-backend\\dbac\\repositories\\userrepository .cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2DBC47D-63EB-43A9-90B3-3AE318D69498}|DBAC\\DBAC.csproj|solutionrelative:dbac\\repositories\\userrepository .cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{985634E2-1DE5-4D0E-B1BF-880A71D15D76}|Sangsukjai-Backend\\Sangsukjai-Backend.csproj|c:\\users\\supalak_y\\documents\\sangsukjai-backend\\sangsukjai-backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{985634E2-1DE5-4D0E-B1BF-880A71D15D76}|Sangsukjai-Backend\\Sangsukjai-Backend.csproj|solutionrelative:sangsukjai-backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2DBC47D-63EB-43A9-90B3-3AE318D69498}|DBAC\\DBAC.csproj|c:\\users\\supalak_y\\documents\\sangsukjai-backend\\dbac\\repositories\\iuserrepository .cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2DBC47D-63EB-43A9-90B3-3AE318D69498}|DBAC\\DBAC.csproj|solutionrelative:dbac\\repositories\\iuserrepository .cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{985634E2-1DE5-4D0E-B1BF-880A71D15D76}|Sangsukjai-Backend\\Sangsukjai-Backend.csproj|c:\\users\\supalak_y\\documents\\sangsukjai-backend\\sangsukjai-backend\\service\\firebaseauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{985634E2-1DE5-4D0E-B1BF-880A71D15D76}|Sangsukjai-Backend\\Sangsukjai-Backend.csproj|solutionrelative:sangsukjai-backend\\service\\firebaseauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IUserRepository .cs",
+              "DocumentMoniker": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\DBAC\\Repositories\\IUserRepository .cs",
+              "RelativeDocumentMoniker": "DBAC\\Repositories\\IUserRepository .cs",
+              "ToolTip": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\DBAC\\Repositories\\IUserRepository .cs*",
+              "RelativeToolTip": "DBAC\\Repositories\\IUserRepository .cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAwAsAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T14:51:30.5Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserRepository .cs",
+              "DocumentMoniker": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\DBAC\\Repositories\\UserRepository .cs",
+              "RelativeDocumentMoniker": "DBAC\\Repositories\\UserRepository .cs",
+              "ToolTip": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\DBAC\\Repositories\\UserRepository .cs*",
+              "RelativeToolTip": "DBAC\\Repositories\\UserRepository .cs*",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAkwJUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T14:50:32.463Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\Sangsukjai-Backend\\Program.cs",
+              "RelativeDocumentMoniker": "Sangsukjai-Backend\\Program.cs",
+              "ToolTip": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\Sangsukjai-Backend\\Program.cs*",
+              "RelativeToolTip": "Sangsukjai-Backend\\Program.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T14:43:52.192Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FirebaseAuthService.cs",
+              "DocumentMoniker": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\Sangsukjai-Backend\\Service\\FirebaseAuthService.cs",
+              "RelativeDocumentMoniker": "Sangsukjai-Backend\\Service\\FirebaseAuthService.cs",
+              "ToolTip": "C:\\Users\\supalak_y\\Documents\\Sangsukjai-Backend\\Sangsukjai-Backend\\Service\\FirebaseAuthService.cs*",
+              "RelativeToolTip": "Sangsukjai-Backend\\Service\\FirebaseAuthService.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T14:32:55.403Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

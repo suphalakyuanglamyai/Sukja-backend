@@ -1,14 +1,27 @@
-using DBAC.Repositories;
+๏ปฟusing DBAC.Repositories;
 using Microsoft.Extensions.Configuration;
 using AutoMapper;
 using Dapper;
+using Sangsukjai_Backend.Service; // โ… เนเธเน Service เนเธกเนเธกเธต s
+using FirebaseAdmin;
+using Google.Apis.Auth.OAuth2;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. ลงทะเบียน Configuration
+// 1. Load configuration
 builder.Configuration.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
 
-// 2. ลงทะเบียน PatientRepository ด้วยการส่ง connection string
+// 2. Dapper mapping
+DefaultTypeMap.MatchNamesWithUnderscores = true;
+
+// 3. Register Repositories
+builder.Services.AddScoped<IUserRepository>(provider =>
+{
+    var config = provider.GetRequiredService<IConfiguration>();
+    var connectionString = config.GetConnectionString("Default");
+    return new UserRepository(connectionString);
+});
+
 builder.Services.AddScoped<IPatientRepository>(provider =>
 {
     var config = provider.GetRequiredService<IConfiguration>();
@@ -16,24 +29,36 @@ builder.Services.AddScoped<IPatientRepository>(provider =>
     return new PatientRepository(connectionString);
 });
 
-// ในไฟล์ Program.cs
-builder.Services.AddScoped<IUserRepository>(provider =>
-{
-    var config = provider.GetRequiredService<IConfiguration>();
-    var connectionString = config.GetConnectionString("Default");
-    return new UserRepository(connectionString);
-});
-DefaultTypeMap.MatchNamesWithUnderscores = true;
+// 4. Register FirebaseAuthService
+builder.Services.AddSingleton<FirebaseAuthService>();
 
-// 3. ลงทะเบียน Services อื่นๆ
+// 5. Register Controllers, AutoMapper, Swagger
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddAutoMapper(typeof(Program)); // หรือใช้ Assembly ที่อยู่ของ Profiles
+builder.Services.AddAutoMapper(typeof(Program));
+
+// 6. Init Firebase App (optional - skip if file not found in development)
+var firebaseConfigPath = "firebase-service-account.json";
+if (File.Exists(firebaseConfigPath))
+{
+    if (FirebaseApp.DefaultInstance == null)
+    {
+        FirebaseApp.Create(new AppOptions()
+        {
+            Credential = GoogleCredential.FromFile(firebaseConfigPath)
+        });
+    }
+    Console.WriteLine("โ… Firebase initialized successfully.");
+}
+else
+{
+    Console.WriteLine("โ ๏ธ Warning: firebase-service-account.json not found. Firebase features will be disabled.");
+}
 
 var app = builder.Build();
 
-// 4. Configure the HTTP request pipeline
+// 7. HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
