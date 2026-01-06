@@ -29,6 +29,13 @@ builder.Services.AddScoped<IPatientRepository>(provider =>
     return new PatientRepository(connectionString);
 });
 
+builder.Services.AddScoped<IMedicationLogRepository>(provider =>
+{
+    var config = provider.GetRequiredService<IConfiguration>();
+    var connectionString = config.GetConnectionString("Default");
+    return new MedicationLogRepository(connectionString);
+});
+
 // 4. Register FirebaseAuthService
 builder.Services.AddSingleton<FirebaseAuthService>();
 
@@ -37,6 +44,32 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddAutoMapper(typeof(Program));
+
+// 6. Register JwtService
+builder.Services.AddScoped<Sangsukjai_Backend.Service.JwtService>();
+
+// 7. Configure JWT Authentication
+var jwtSettings = builder.Configuration.GetSection("Jwt");
+var key = System.Text.Encoding.UTF8.GetBytes(jwtSettings["Key"]!);
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = jwtSettings["Issuer"],
+        ValidAudience = jwtSettings["Audience"],
+        IssuerSigningKey = new Microsoft.IdentityModel.Tokens.SymmetricSecurityKey(key)
+    };
+});
 
 // 6. Init Firebase App (optional - skip if file not found in development)
 var firebaseConfigPath = "firebase-service-account.json";
@@ -66,6 +99,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication(); // ✅ เพิ่ม JWT Authentication middleware
 app.UseAuthorization();
 app.MapControllers();
 

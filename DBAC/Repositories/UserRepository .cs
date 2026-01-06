@@ -141,6 +141,27 @@ namespace DBAC.Repositories
             return await conn.QueryFirstOrDefaultAsync<User>(sql, new { Email = email });
         }
 
+        public async Task<User?> GetByPhoneNumberAndPasswordAsync(string phoneNumber, string password)
+        {
+            using var conn = new NpgsqlConnection(_connectionString);
+            var sql = @"
+                SELECT 
+                    id AS Id,
+                    full_name AS FullName,
+                    email AS Email,
+                    phone_number AS PhoneNumber,
+                    first_name AS FirstName,
+                    last_name AS LastName,
+                    created_at AS CreatedAt,
+                    level_code AS LevelCode,
+                    password_hash AS PasswordHash
+                FROM users
+                WHERE phone_number = @PhoneNumber AND password_hash = @Password
+                LIMIT 1";
+
+            return await conn.QueryFirstOrDefaultAsync<User>(sql, new { PhoneNumber = phoneNumber, Password = password });
+        }
+
         // Interface implementations
         Task IRepository<User>.AddAsync(User entity) => AddAsync(entity);
 

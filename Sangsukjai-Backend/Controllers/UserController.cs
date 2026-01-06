@@ -1,10 +1,8 @@
 ﻿using API.DTOs;
-using AutoMapper;
 using DBAC.Models;
 using DBAC.Repositories;
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+using Sangsukjai_Backend.Service;
 
 namespace Sangsukjai_Backend.Controllers
 {
@@ -13,11 +11,12 @@ namespace Sangsukjai_Backend.Controllers
     public class UserController : ControllerBase
     {
         private readonly IUserRepository _userRepository;
-        private readonly IMapper _mapper;
+        private readonly JwtService _jwtService;
 
-        public UserController(IUserRepository userRepository)
+        public UserController(IUserRepository userRepository, JwtService jwtService)
         {
             _userRepository = userRepository;
+            _jwtService = jwtService;
         }
 
         // GET: api/User
@@ -115,35 +114,50 @@ namespace Sangsukjai_Backend.Controllers
 
 
 
-            [HttpPost("login")]
-            public async Task<ActionResult<UserDto>> Login([FromBody] LoginRequest request)
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginRequest request)
+        {
+            // TODO: ถ้าใช้ hash รหัสผ่าน ให้ hash ก่อน
+            var user = await _userRepository.GetByPhoneNumberAndPasswordAsync(request.PhoneNumber, request.Password);
+
+            if (user == null)
+                return Unauthorized(new { message = "เบอร์โทรศัพท์หรือรหัสผ่านไม่ถูกต้อง" });
+
+            // Generate JWT Token
+            var token = _jwtService.GenerateToken(user);
+
+            var userDto = new UserDto
             {
-                // TODO: ถ้าใช้ hash รหัสผ่าน ให้ hash ก่อน
-                var user = await _userRepository.GetByEmailAndPasswordAsync(request.Email, request.Password);
+                Id = user.Id,
+                FullName = user.FullName ?? string.Empty,
+                Email = user.Email ?? string.Empty,
+                PhoneNumber = user.PhoneNumber ?? string.Empty,
+                FirstName = user.FirstName ?? string.Empty,
+                LastName = user.LastName ?? string.Empty,
+                CreatedAt = user.CreatedAt,
+                LevelCode = user.LevelCode
+            };
 
-                if (user == null)
-                    return Unauthorized("อีเมลหรือรหัสผ่านไม่ถูกต้อง");
-
-                var userDto = new UserDto
-                {
-                    Id = user.Id,
-                    FullName = user.FullName ?? string.Empty,
-                    Email = user.Email ?? string.Empty,
-                    PhoneNumber = user.PhoneNumber ?? string.Empty,
-                    FirstName = user.FirstName ?? string.Empty,
-                    LastName = user.LastName ?? string.Empty,
-                    CreatedAt = user.CreatedAt,
-                    LevelCode = user.LevelCode
-                };
-
-                return Ok(userDto);
-            }
+            return Ok(new LoginResponse
+            {
+                Token = token,
+                User = userDto,
+                ExpiresIn = _jwtService.GetExpirationInSeconds()
+            });
+        }
         
 
         public class LoginRequest
         {
-            public string Email { get; set; }
-            public string Password { get; set; }
+            public string PhoneNumber { get; set; } = string.Empty;
+            public string Password { get; set; } = string.Empty;
+        }
+
+        public class LoginResponse
+        {
+            public string Token { get; set; } = string.Empty;
+            public UserDto? User { get; set; }
+            public int ExpiresIn { get; set; }
         }
 
 
